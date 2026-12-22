@@ -334,7 +334,7 @@ function Links() {
                   <td className={styles.shortLinkCell}>
                     <div className="flex items-center justify-between gap-3">
                       <span className="min-w-0 flex-1 truncate" title={link.shortUrl}>
-                        {link.shortUrl.split("/").slice(0, 3).join("/") + "..."}
+                        {link.shortUrl.length > 25 ? `${link.shortUrl.slice(0, 25)}...` : link.shortUrl}
                       </span>
                       <button
                         type="button"
