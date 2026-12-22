@@ -1,6 +1,7 @@
 // src/components/Header.js
-import React, { useEffect, useState } from "react";
-import styles from "./header.module.css"; // Import CSS module
+import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import toast from "react-hot-toast";
 import { createShortLink } from "../../services/linkService";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
@@ -15,6 +16,7 @@ function Header({ fetchShortLinks }) {
   const [destinationUrl, setDestinationUrl] = useState("");
   const [remarks, setRemarks] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
+  const [reminderAt, setReminderAt] = useState("");
   const [hasExpiration, setHasExpiration] = useState(false);
   const [username, setUsername] = useState(""); // State to store the username
   const [initials, setInitials] = useState(""); // State to store user initials
@@ -22,11 +24,16 @@ function Header({ fetchShortLinks }) {
   const [urlError, setUrlError] = useState(""); // Error state for URL
   const [remarksError, setRemarksError] = useState(""); // Error state for Remarks
 
+  const formatDateTimeLocal = (date) => {
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return localDate.toISOString().slice(0, 16);
+  };
+
   const navigate = useNavigate();
   const location = useLocation();
 
   const dispatch = useDispatch();
-  const { searchRemarks, loading, error } = useSelector((state) => state.links);
+  const { searchRemarks } = useSelector((state) => state.links);
 
   // Fetch username from localStorage on component mount
   useEffect(() => {
@@ -34,12 +41,11 @@ function Header({ fetchShortLinks }) {
     setUsername(storedUsername);
 
     // Extract initials
-    const nameParts = storedUsername.trim().split(" ");
-    let initials = nameParts[0][0]; // First letter of the first name
-    if (nameParts.length > 1) {
-      initials += nameParts[nameParts.length - 1][0]; // First letter of last name
-    }
-    setInitials(initials.toUpperCase()); // Convert to uppercase
+    const nameParts = storedUsername.trim().split(/\s+/).filter(Boolean);
+    const initials = nameParts.length
+      ? nameParts[0][0] + (nameParts.length > 1 ? nameParts.at(-1)[0] : "")
+      : "U";
+    setInitials(initials.toUpperCase());
   }, []);
 
   // Logout function
@@ -101,6 +107,14 @@ function Header({ fetchShortLinks }) {
     if (!destinationUrl.trim() || !remarks.trim()) {
       return; // Stop execution if validation fails
     }
+    const reminderDate = reminderAt ? new Date(reminderAt) : null;
+    if (
+      reminderDate &&
+      (!Number.isFinite(reminderDate.getTime()) || reminderDate <= new Date())
+    ) {
+      toast.error("Choose a future date and time for the reminder.");
+      return;
+    }
     const userId = localStorage.getItem("userId");
 
     if (!userId) {
@@ -117,21 +131,22 @@ function Header({ fetchShortLinks }) {
       destinationUrl,
       remarks,
       expiresAt: formattedExpiresAt,
+      reminderAt: reminderDate ? reminderDate.toISOString() : null,
     };
-
-    console.log("Data being sent:", data); // Debugging line
 
     try {
       const response = await createShortLink(data);
-      console.log("Short link created successfully:", response);
+      toast.success(response.message || "Link created successfully.");
 
       toggleModal();
       handleClear();
 
       // Call fetchShortLinks to refresh the list of links
-      await fetchShortLinks();
+      if (fetchShortLinks) {
+        await fetchShortLinks();
+      }
     } catch (error) {
-      console.error("Error creating short link:", error);
+      toast.error(error.message || "Unable to create link.");
     }
   };
 
@@ -140,6 +155,7 @@ function Header({ fetchShortLinks }) {
     setRemarks("");
     setExpiresAt("");
     setHasExpiration(false);
+    setReminderAt("");
   };
 
   const date = new Date();
@@ -157,137 +173,100 @@ function Header({ fetchShortLinks }) {
     greeting = "Good night";
   }
 
+  const firstName = username.trim().split(/\s+/)[0] || "there";
+  const fieldClass = "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white";
+
   return (
-    <div className={styles.container}>
-      <div className={styles.logoContainer}>
-        <img
-          src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738170883/download_2_xxx8cd.png"
-          alt=""
-        />
-      </div>
-      {/* Display the greeting and date */}
-      <div className={styles.greeting}>
-        {/* <p>
-          <img
-            src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738577384/%EF%B8%8F_mpgsck.png"
-            alt=""
-          />{" "}
-          Good morning,{" "}
-          {username.split(" ")[0].charAt(0).toUpperCase() +
-            username.split(" ")[0].slice(1)}
-        </p> */}
-        <p>
-          <img
-            src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738577384/%EF%B8%8F_mpgsck.png"
-            alt=""
-          />{" "}
-          {greeting},{" "}
-          {username.split(" ")[0].charAt(0).toUpperCase() +
-            username.split(" ")[0].slice(1)}
-        </p>
-        <span>{formatDate()}</span>
-      </div>
-
-      <p onClick={toggleModal} className={styles.createButton}>
-        <img
-          src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738582634/Frame_qu1ln8.png"
-          alt=""
-        />
-        Create New
-      </p>
-      <div className={styles.inputField}>
-        <img
-          src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738583471/Frame_1_ggparq.png"
-          alt=""
-        />
-        <input
-          type="text"
-          placeholder="Search by remarks"
-          value={searchRemarks}
-          onChange={handleSearchChange}
-        />
-      </div>
-      {/* User Initials Avatar */}
-      <div className={styles.avatar} onClick={() => setShowLogout(!showLogout)}>
-        {initials}
-      </div>
-
-      {/* Logout Menu */}
-      {showLogout && (
-        <div className={styles.logoutMenu} onClick={handleLogout}>
-          Logout
-        </div>
-      )}
-      {isModalOpen && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.modalContent}>
-            <div className={styles.modalHeader}>
-              <p> New Link</p>
-              <img
-                onClick={toggleModal}
-                src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738233632/close_FILL0_wght400_GRAD0_opsz24_5_1_nhvtsa.png"
-                alt=""
+    <>
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <button type="button" onClick={() => navigate("/home")} className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-sm text-white">B</span>
+            <span className="hidden sm:inline">Bookmark</span>
+          </button>
+          <div className="hidden min-w-0 flex-1 pl-4 sm:block">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{greeting}, {firstName}</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{formatDate()}</p>
+          </div>
+          <div className="order-3 flex w-full gap-3 sm:order-none sm:w-auto sm:flex-1 sm:justify-end">
+            <label className="relative min-w-0 flex-1 sm:max-w-xs">
+              <span className="sr-only">Search by remarks</span>
+              <input
+                type="search"
+                placeholder="Search your links"
+                value={searchRemarks}
+                onChange={handleSearchChange}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-900"
               />
+            </label>
+            <button type="button" onClick={toggleModal} className="shrink-0 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+              <span className="sm:hidden">Create</span><span className="hidden sm:inline">Create link</span>
+            </button>
+          </div>
+          <div className="relative">
+            <button type="button" aria-label="Open account menu" aria-expanded={showLogout} onClick={() => setShowLogout(!showLogout)} className="grid h-10 w-10 place-items-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700 ring-2 ring-white transition hover:bg-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-slate-950">
+              {initials}
+            </button>
+            {showLogout && (
+              <div className="absolute right-0 top-12 z-40 w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                <button type="button" onClick={() => { setShowLogout(false); navigate("/settings"); }} className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800">Profile settings</button>
+                <button type="button" onClick={handleLogout} className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40">Sign out</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="create-link-title">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900 sm:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="create-link-title" className="text-xl font-semibold">Create a new link</h2>
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Add a destination and a short note to remember it.</p>
+              </div>
+              <button type="button" onClick={toggleModal} aria-label="Close dialog" className="rounded-lg px-2 py-1 text-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">×</button>
             </div>
-            <p className={styles.urlLabel}>
-              Destination Url <span>*</span>
-            </p>
-            <input
-              type="text"
-              placeholder="https://web.whatsapp.com/"
-              value={destinationUrl}
-              onChange={(e) => setDestinationUrl(e.target.value)}
-              className={styles.inputFieldModal}
-            />
-            {urlError && <p className={styles.errorText}>{urlError}</p>}{" "}
-            {/* Show error */}
-            <p className={styles.remarksLabel}>
-              Remarks <span>*</span>
-            </p>
-            <textarea
-              placeholder="Add remarks"
-              value={remarks}
-              onChange={(e) => setRemarks(e.target.value)}
-              className={styles.inputFieldModal1}
-            />
-            {remarksError && <p className={styles.errorText}>{remarksError}</p>}{" "}
-            {/* Show error */}
-            <div className={styles.expirationContainer}>
-              <p>Link Expiration</p>
-
-              <button
-                className={`${styles.toggleBtn} ${
-                  hasExpiration ? styles.toggle : ""
-                }`}
-                onClick={() => setHasExpiration(!hasExpiration)}
-              >
-                <div
-                  className={`${styles.thumb} ${
-                    hasExpiration ? styles.thumbActive : ""
-                  }`}
-                ></div>
-              </button>
+            <label className="mt-6 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              Destination URL <span className="text-red-500">*</span>
+              <input type="url" placeholder="https://example.com" value={destinationUrl} onChange={(e) => setDestinationUrl(e.target.value)} className={fieldClass} />
+            </label>
+            {urlError && <p role="alert" className="mt-1 text-sm text-red-600">{urlError}</p>}
+            <label className="mt-5 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              Remarks <span className="text-red-500">*</span>
+              <textarea placeholder="What is this link for?" value={remarks} onChange={(e) => setRemarks(e.target.value)} rows="3" className={fieldClass} />
+            </label>
+            {remarksError && <p role="alert" className="mt-1 text-sm text-red-600">{remarksError}</p>}
+            <div className="mt-5 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+              <label className="flex items-center justify-between gap-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+                Set an expiration date
+                <input type="checkbox" checked={hasExpiration} onChange={() => setHasExpiration(!hasExpiration)} className="h-4 w-4 accent-indigo-600" />
+              </label>
+              {hasExpiration && <input type="datetime-local" value={expiresAt} onChange={(e) => setExpiresAt(e.target.value)} className={fieldClass} />}
+            </div>
+            <label className="mt-5 block rounded-xl bg-slate-50 p-4 text-sm font-medium text-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+              Email me a reminder
+              <span className="mt-1 block font-normal text-slate-500 dark:text-slate-400">We’ll send a reminder to your registered email address.</span>
               <input
                 type="datetime-local"
-                value={expiresAt}
-                onChange={(e) => setExpiresAt(e.target.value)}
-                className={styles.inputFieldModal}
-                disabled={!hasExpiration}
+                value={reminderAt}
+                min={formatDateTimeLocal(new Date())}
+                onChange={(e) => setReminderAt(e.target.value)}
+                className={fieldClass}
               />
-            </div>
-            <div className={styles.buttonContainer}>
-              <p onClick={handleClear} className={styles.clearButton}>
-                Clear
-              </p>
-              <p onClick={handleCreate} className={styles.createButtonModal}>
-                Create New
-              </p>
+            </label>
+            <div className="mt-7 flex justify-end gap-3">
+              <button type="button" onClick={handleClear} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Clear</button>
+              <button type="button" onClick={handleCreate} className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700">Create link</button>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
+
+Header.propTypes = {
+  fetchShortLinks: PropTypes.func,
+};
 
 export default Header;

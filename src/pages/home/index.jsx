@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import styles from "./home.module.css"; // Import CSS module
+import { useEffect, useState } from "react";
 import Sidebar from "../../component/sidebar";
 import Header from "../../component/header";
 import { getUserAnalytics } from "../../services/dashboardServices";
@@ -24,104 +23,67 @@ function Home() {
     fetchAnalytics();
   }, []);
 
-  if (loading) return <div className={styles.loading}>Loading ...</div>;
-  if (error) return <div className={styles.error}>Error: {error}</div>;
+  if (loading) return <div className="grid min-h-screen place-items-center bg-slate-50 text-slate-500 dark:bg-slate-950 dark:text-slate-400">Loading dashboard…</div>;
+  if (error) return <div role="alert" className="m-8 rounded-xl bg-red-50 p-4 text-red-700 dark:bg-red-950/40 dark:text-red-300">Error: {error}</div>;
 
   return (
-    <div className={styles.container}>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Header />
-      <div className={styles.contentContainer}>
-        <div className={styles.sidebar}>
-          <Sidebar />
-        </div>
-        <div className={styles.mainContent}>
-          <div className={styles.content}>
-            <div className={styles.analyticsBox1}>
-              <h3>Total Clicks</h3>
-              <p>{analytics.totalClicks}</p>
-            </div>
-            <div className={styles.analyticsBoxContainer}>
-              <div className={styles.analyticsBox2}>
-                <h3>Date-wise Clicks</h3>
-
-                <ul>
-                  {analytics.dailyClicks
-                    .slice()
-                    .reverse()
-                    .map((day, index) => (
-                      <li key={index}>
-                        {day.date}
-                        <svg width="10%" height="20">
-                          <rect
-                            x="0"
-                            y="0"
-                            width="100%"
-                            height="15"
-                            fill="#f3f7fd"
-                            rx="2"
-                          />
-                          <line
-                            x1="0"
-                            y1="10"
-                            x2={
-                              (day.count /
-                                Math.max(
-                                  ...analytics.dailyClicks.map((d) => d.count)
-                                )) *
-                              100
-                            }
-                            y2="10"
-                            stroke="#1b48da"
-                            strokeWidth="15 "
-                          />
-                        </svg>
-                        {day.count}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-
-              <div className={styles.analyticsBox3}>
-                <h3>Device Usage</h3>
-                <ul>
-                  {analytics.devices.map((device, index) => (
-                    <li key={index}>
-                      {device.deviceType === "Phone"
-                        ? "Mobile"
-                        : device.deviceType.charAt(0).toUpperCase() +
-                          device.deviceType.slice(1)}
-                      <svg width="10%" height="20">
-                        <rect
-                          x="0"
-                          y="0"
-                          width="100%"
-                          height="15"
-                          fill="#f3f7fd"
-                          rx="2"
-                        />
-                        <line
-                          x1="0"
-                          y1="10"
-                          x2={
-                            (device.count /
-                              Math.max(
-                                ...analytics.devices.map((d) => d.count)
-                              )) *
-                            100
-                          }
-                          y2="10"
-                          stroke="#1b48da"
-                          strokeWidth="15"
-                        />
-                      </svg>
-                      {device.count}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+      <div className="mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
+        <Sidebar />
+        <main className="min-w-0 flex-1">
+          <div className="mb-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400">Overview</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight">Dashboard</h1>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">A quick look at how your links are performing.</p>
           </div>
-        </div>
+          <section className="rounded-2xl bg-indigo-600 p-6 text-white shadow-sm sm:p-8">
+            <p className="text-sm font-medium text-indigo-100">Total clicks</p>
+            <p className="mt-3 text-4xl font-semibold tracking-tight">{analytics.totalClicks}</p>
+            <p className="mt-2 text-sm text-indigo-100">Across all your shortened links</p>
+          </section>
+          <div className="mt-6 grid gap-6 xl:grid-cols-2">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="text-lg font-semibold">Clicks over time</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Daily link activity</p>
+              <div className="mt-6 space-y-4">
+                {analytics.dailyClicks.slice().reverse().map((day, index) => {
+                  const peak = Math.max(1, ...analytics.dailyClicks.map((entry) => entry.count));
+                  return (
+                    <div className="grid grid-cols-[5rem_1fr_2rem] items-center gap-3 text-sm" key={`${day.date}-${index}`}>
+                      <span className="truncate text-slate-500 dark:text-slate-400">{day.date}</span>
+                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div className="h-full rounded-full bg-indigo-500" style={{ width: `${(day.count / peak) * 100}%` }} />
+                      </div>
+                      <span className="text-right font-medium">{day.count}</span>
+                    </div>
+                  );
+                })}
+                {analytics.dailyClicks.length === 0 && <p className="py-8 text-center text-sm text-slate-500">No click activity yet.</p>}
+              </div>
+            </section>
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 className="text-lg font-semibold">Devices</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Where your visitors are clicking from</p>
+              <div className="mt-6 space-y-4">
+                {analytics.devices.map((device, index) => {
+                  const peak = Math.max(1, ...analytics.devices.map((entry) => entry.count));
+                  const label = device.deviceType === "Phone" ? "Mobile" : `${device.deviceType.charAt(0).toUpperCase()}${device.deviceType.slice(1)}`;
+                  return (
+                    <div className="grid grid-cols-[5rem_1fr_2rem] items-center gap-3 text-sm" key={`${device.deviceType}-${index}`}>
+                      <span className="truncate text-slate-500 dark:text-slate-400">{label}</span>
+                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                        <div className="h-full rounded-full bg-indigo-500" style={{ width: `${(device.count / peak) * 100}%` }} />
+                      </div>
+                      <span className="text-right font-medium">{device.count}</span>
+                    </div>
+                  );
+                })}
+                {analytics.devices.length === 0 && <p className="py-8 text-center text-sm text-slate-500">No device data yet.</p>}
+              </div>
+            </section>
+          </div>
+        </main>
       </div>
     </div>
   );

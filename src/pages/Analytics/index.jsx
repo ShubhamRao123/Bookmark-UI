@@ -1,18 +1,27 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   getUserShortLinks,
   getShortLinkResponses,
 } from "../../services/linkService";
-import styles from "./analytics.module.css";
 import Header from "../../component/header";
 import Sidebar from "../../component/sidebar";
 
+const styles = {
+  container: "min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100",
+  contentContainer: "mx-auto flex max-w-screen-2xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8",
+  sidebar: "shrink-0",
+  mainContent: "min-w-0 flex-1 overflow-hidden",
+  table: "min-w-[800px] w-full border-separate border-spacing-0 text-left text-sm [&_th]:whitespace-nowrap [&_th]:bg-slate-50 [&_th]:px-4 [&_th]:py-3 [&_th]:text-xs [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-slate-500 [&_td]:px-4 [&_td]:py-4 [&_td]:align-middle [&_td]:text-slate-700 dark:[&_th]:bg-slate-800/70 dark:[&_th]:text-slate-300 dark:[&_td]:text-slate-300 [&_tbody_tr:hover]:bg-slate-50/80 dark:[&_tbody_tr:hover]:bg-slate-800/40 [&_tr:not(:last-child)_td]:border-b [&_tr:not(:last-child)_td]:border-slate-100 dark:[&_tr:not(:last-child)_td]:border-slate-800",
+  sortIcon: "ml-1 inline h-3 w-3 cursor-pointer opacity-50 hover:opacity-100",
+  pagination: "flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 px-4 py-4 dark:border-slate-800 [&_button]:min-w-9 [&_button]:rounded-lg [&_button]:px-3 [&_button]:py-2 [&_button]:text-sm [&_button]:text-slate-600 [&_button:hover]:bg-slate-100 dark:[&_button]:text-slate-300 dark:[&_button:hover]:bg-slate-800 [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-40",
+  active: "bg-indigo-600 !text-white font-semibold shadow-sm [&:hover]:bg-indigo-600",
+};
+
 function Analytics() {
-  const [shortLinks, setShortLinks] = useState([]);
   const [responses, setResponses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userId, setUserId] = useState(localStorage.getItem("userId"));
+  const userId = localStorage.getItem("userId");
   const [currentPage, setCurrentPage] = useState(1);
   const [sortOrder, setSortOrder] = useState("asc");
   const rowsPerPage = 8;
@@ -27,8 +36,6 @@ function Analytics() {
     const fetchShortLinks = async () => {
       try {
         const data = await getUserShortLinks(userId);
-        setShortLinks(data);
-
         // Fetch responses for each short link
         let allResponses = [];
         for (const link of data) {
@@ -104,6 +111,12 @@ function Analytics() {
           <Sidebar />
         </div>
         <div className={styles.mainContent}>
+          <div className="mb-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600 dark:text-indigo-400">Insights</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight">Click activity</h1>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">See when and where people open your links.</p>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <table className={styles.table}>
             <thead>
               <tr>
@@ -126,7 +139,7 @@ function Analytics() {
               {currentResponses.map((response, index) => (
                 <tr key={index}>
                   {/* <td>{new Date(response.createdAt).toLocaleString()}</td> */}
-                  <td>
+                  <td className="whitespace-nowrap">
                     {new Date(response.createdAt).toLocaleString("en-US", {
                       year: "numeric",
                       month: "2-digit",
@@ -137,12 +150,12 @@ function Analytics() {
                     })}
                   </td>
                   {/* <td>{response.originalUrl}</td> */}
-                  <td>
+                  <td className="max-w-56 truncate whitespace-nowrap" title={response.originalUrl}>
                     {response.originalUrl.split("/").slice(0, 3).join("/") +
                       "..."}
                   </td>
                   {/* <td>{response.shortUrl}</td> */}
-                  <td>
+                  <td className="max-w-56 truncate whitespace-nowrap" title={response.shortUrl}>
                     {response.shortUrl.split("/").slice(0, 3).join("/") + "..."}
                   </td>
                   {/* <td>{response.ipAddress}</td> */}
@@ -159,6 +172,9 @@ function Analytics() {
                   </td>
                 </tr>
               ))}
+              {currentResponses.length === 0 && (
+                <tr><td colSpan="5" className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">No click activity to show yet.</td></tr>
+              )}
             </tbody>
           </table>
 
@@ -167,6 +183,7 @@ function Analytics() {
             <button
               onClick={() => paginate(currentPage - 1)}
               disabled={currentPage === 1}
+              aria-label="Previous page"
             >
               Prev
             </button>
@@ -176,6 +193,8 @@ function Analytics() {
                 key={index + 1}
                 onClick={() => paginate(index + 1)}
                 className={currentPage === index + 1 ? styles.active : ""}
+                aria-current={currentPage === index + 1 ? "page" : undefined}
+                aria-label={`Page ${index + 1}`}
               >
                 {index + 1}
               </button>
@@ -184,9 +203,11 @@ function Analytics() {
             <button
               onClick={() => paginate(currentPage + 1)}
               disabled={currentPage >= totalPages}
+              aria-label="Next page"
             >
               Next
             </button>
+          </div>
           </div>
         </div>
       </div>
