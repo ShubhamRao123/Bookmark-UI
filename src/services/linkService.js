@@ -15,6 +15,7 @@ export const createShortLink = async (data) => {
     originalUrl: data.destinationUrl, // Fix: Change to originalUrl
     remarks: data.remarks,
     expiresAt: data.expiresAt ? new Date(data.expiresAt).toISOString() : null, // Fix: Use data.expiresAt instead of data.hasExpiration
+    reminderAt: data.reminderAt || null,
   };
 
   try {

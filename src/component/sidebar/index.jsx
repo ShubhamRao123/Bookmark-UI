@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import styles from "./sidebar.module.css";
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { resetFilteredLinks, setSearchRemarks } from "../../store/linkSlice";
@@ -24,7 +23,7 @@ function Sidebar() {
     setActiveItem(itemName);
   }, [location]);
 
-  const handleNavigation = (path, itemName) => {
+  const handleNavigation = (path) => {
     dispatch(setSearchRemarks(""));
     dispatch(resetFilteredLinks());
     navigate(path);
@@ -32,90 +31,41 @@ function Sidebar() {
   };
 
   return (
-    <>
-      {/* Hamburger Icon (Visible on Mobile & Tablet) */}
-      <div
-        className={styles.hamburger}
+    <aside className="w-full shrink-0 md:w-56">
+      <button
+        type="button"
+        aria-expanded={isSidebarOpen}
         onClick={() => setSidebarOpen(!isSidebarOpen)}
+        className="mb-3 flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm md:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
       >
-        <img
-          src="https://res.cloudinary.com/dfrujgo0i/image/upload/v1738648610/menu-btn_jbz2hn.png"
-          alt="Menu"
-        />
-      </div>
-
-      {/* Sidebar (Visible on Desktop, Toggles on Mobile) */}
-      <div className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ""}`}>
-        <div className={styles.sidebarContent}>
-          <p
-            className={`${styles.sidebarP} ${
-              activeItem === "dashboard" ? styles.active : ""
+        Navigation <span aria-hidden="true">{isSidebarOpen ? "−" : "+"}</span>
+      </button>
+      <nav
+        className={`${isSidebarOpen ? "flex" : "hidden"} flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:flex dark:border-slate-800 dark:bg-slate-900`}
+        aria-label="Main navigation"
+      >
+        {[
+          ["Dashboard", "/home", "dashboard"],
+          ["Links", "/link", "links"],
+          ["Analytics", "/analytics", "analytics"],
+          ["Profile", "/settings", "settings"],
+        ].map(([label, path, item]) => (
+          <button
+            type="button"
+            key={item}
+            onClick={() => handleNavigation(path)}
+            aria-current={activeItem === item ? "page" : undefined}
+            className={`rounded-xl px-4 py-3 text-left text-sm font-medium transition ${
+              activeItem === item
+                ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             }`}
-            onClick={() => handleNavigation("/home", "dashboard")}
           >
-            <img
-              src={
-                activeItem === "dashboard"
-                  ? "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738639462/Icons_4_siazxw.png"
-                  : "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738642574/Icons_5_xakjol.png"
-              }
-              alt="Dashboard Icon"
-            />
-            Dashboard
-          </p>
-
-          <p
-            className={`${styles.sidebarP} ${
-              activeItem === "links" ? styles.active : ""
-            }`}
-            onClick={() => handleNavigation("/link", "links")}
-          >
-            <img
-              src={
-                activeItem === "links"
-                  ? "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738642647/Icons_7_oeadgs.png"
-                  : "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738639462/Icons_3_gdpefc.png"
-              }
-              alt="Links Icon"
-            />
-            Links
-          </p>
-
-          <p
-            className={`${styles.sidebarP} ${
-              activeItem === "analytics" ? styles.active : ""
-            }`}
-            onClick={() => handleNavigation("/analytics", "analytics")}
-          >
-            <img
-              src={
-                activeItem === "analytics"
-                  ? "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738642599/Icons_6_eapyxm.png"
-                  : "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738639462/Icons_3_gdpefc.png"
-              }
-              alt="Analytics Icon"
-            />
-            Analytics
-          </p>
-        </div>
-        <p
-          className={`${styles.sidebarSettings} ${
-            activeItem === "settings" ? styles.active : ""
-          }`}
-          onClick={() => handleNavigation("/settings", "settings")}
-        >
-          <img
-            src={
-              activeItem === "settings"
-                ? "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738642667/Icons_8_jlkyvw.png"
-                : "https://res.cloudinary.com/dfrujgo0i/image/upload/v1738639462/Frame_2_oksczr.png"
-            }
-            alt="Settings Icon"
-          />
-          Settings
-        </p>
-      </div>
-    </>
+            {label}
+          </button>
+        ))}
+      </nav>
+    </aside>
   );
 }
 
