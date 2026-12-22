@@ -1,0 +1,1549 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
+
+* {
+    font-family: 'Manrope', sans-serif;
+}
+
+
+body {
+    font-family: 'Manrope', sans-serif;
+    margin: 0;
+}
+
+html, body {
+  overflow-x: hidden;  
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.contentContainer {
+  display: flex;
+  height: 100vh;
+  width: 100vw; 
+  overflow-x: hidden; 
+  box-sizing: border-box; 
+}
+
+.sidebar {
+  /* width: 250px; */
+  height: 100%;
+  overflow: hidden; 
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0; 
+  overflow-x: hidden;
+  padding: 20px; 
+  box-sizing: border-box;
+}
+
+
+
+ 
+  .modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1201;
+  }
+  
+  .modalContent {
+    background: white;
+    padding: 20px;
+    margin-top: 96px;
+    border-radius: 8px;
+    width: 450px;
+    height: 712px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .modalHeader{
+    background-color: #3B3C51;
+    color: #f0f0f0;
+    margin-top: -39px;
+    margin-left: -19px;
+    margin-right: -21px;
+    font-weight: 700;
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 24.59px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .modalHeader p{
+    margin-right: 339px;
+    margin-left: 21px;
+  }
+
+  .modalHeader img{
+    cursor: pointer;
+  }
+  
+  .inputFieldModal {
+    width: 100%;
+    padding: 8px;
+    padding-left: 3px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  .inputFieldModal1{
+    width: 100%;
+    height: 150px;
+    padding: 8px;
+    padding-left: 3px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  
+
+
+  .urlLabel{
+    font-size: 16px;
+    font-weight: 600;
+    color: #3B3C51;
+    line-height: 21.86px;
+    margin-top: 27px;
+    margin-right: 317px;
+  }
+
+  .urlLabel span{
+    color: #FF0101;
+  }
+
+  .remarksLabel{
+    font-size: 16px;
+    font-weight: 600;
+    color: #3B3C51;
+    line-height: 21.86px;
+    margin-right: 368px;
+  }
+  
+  .remarksLabel span{
+    color: #FF0101;
+  }
+ 
+  .expirationContainer {
+    position: relative;
+  }
+
+  .expirationContainer p{
+    margin-right: 332px;
+  }
+
+  /* toggle button */
+  .toggleBtn {
+    background-color: #b7b9ba; 
+    border: 1px solid #b7b9ba;
+    border-radius: 99px;
+    width: 50px;
+    height: 28px;
+    cursor: pointer;
+    transition: background-color 0.1s ease, border-color 0.2s ease;
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: 1.5%;
+    left: 91%;
+  }
+  
+  .toggleBtn .thumb {
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border-radius: 99px;
+    position: absolute;
+    top: 50%;
+    left: 3px; 
+    transform: translateY(-50%);
+    transition: left 0.15s ease;
+  }
+  
+  .toggleBtn.toggle .thumb {
+    left: calc(100% - 23px); 
+  }
+  
+  .toggleBtn.toggle {
+    background-color: #4A70D1; 
+  }
+  
+  
+  .buttonContainer {
+    background-color: rgba(59, 60, 81, 0.1);
+    color: #f0f0f0;
+    margin-top: 187px;
+    height: 66px;
+    margin-left: -20px;
+    margin-right: -21px;
+    font-weight: 700;
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 24.59px;
+    display: flex;
+    align-items: center;
+  }
+  
+  
+  
+  .createButtonModal {
+    font-weight: 600;
+    background: #1B48DA;
+    color: white;
+    width: 70px;
+    border: 1px solid #1B48DA;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-left: 262px;
+    width: 23%;
+    font-size: 16px;
+    line-height: 21.86px;
+    cursor: pointer;
+  }
+  
+ 
+  
+  .clearButton {
+    color: #3B3C51;
+    width: 70px;
+    cursor: pointer;
+  }
+  
+
+  
+
+   
+  @media screen and (max-width: 1700px) {
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 29%;
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 27%;
+      margin-right: 389px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 17%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 367px;
+    }
+    
+    .buttonContainer {
+      margin-top: 59px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+
+  @media screen and (max-width: 1600px) {
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 36%;
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 24%;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 17%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 440px;
+    }
+    
+    .buttonContainer {
+      margin-top: 59px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+  @media (min-width:1489px) and (max-width: 1518px) {
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 36%;
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 24%;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 17%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 429px;
+    }
+    
+    .buttonContainer {
+      margin-top: 59px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+
+    .errorText{
+      color: #FF0101;
+      font-size: 0.8rem;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      margin-right: 398px;
+    }
+    
+  }
+
+  @media (max-width: 1488px) {
+    
+  
+    .expirationContainer p {
+      margin-right: 411px;
+    }
+    
+   
+    
+  }
+
+
+  @media (max-width: 1488px) {
+    
+    .modalContent {
+      width: 44%;
+      /* height: auto; */
+      height: 600px;
+    }
+
+
+    .urlLabel
+    {
+     font-size: 16px;
+     width: 24%;
+   }
+
+   .remarksLabel{
+     font-size: 16px;
+     width: 17%;
+     margin-right: 389px;
+   }
+ 
+  
+    .expirationContainer p {
+      margin-right: 411px;
+    }
+    
+   
+    
+  }
+
+
+  @media (max-width: 1187px) {
+    
+    .modalContent {
+      width: 44%;
+      /* height: auto; */
+      height: 600px;
+    }
+
+
+    .urlLabel
+    {
+     font-size: 16px;
+     width: 24%;
+   }
+
+   .remarksLabel{
+     font-size: 16px;
+     width: 17%;
+     margin-right: 389px;
+   }
+ 
+  
+    .expirationContainer p {
+      margin-right: 411px;
+    }
+    
+   
+    
+  }
+
+  @media (max-width: 1242px) {
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 44%;
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+    {
+     font-size: 16px;
+     width: 24%;
+   }
+
+   .remarksLabel{
+     font-size: 16px;
+     width: 17%;
+     margin-right: 389px;
+   }
+ 
+  
+    .expirationContainer p {
+      margin-right: 411px;
+    }
+    
+    .buttonContainer {
+      margin-top: 59px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+
+
+  
+  @media (max-width: 1024px) {
+
+
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 49%; /* Adjust width for medium screens */
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 27%;
+      margin-right: 389px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 17%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 367px;
+    }
+    
+    .buttonContainer {
+      /* margin-top: 206px;
+      margin-bottom: -20px; */
+      margin-top: 58px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+
+
+  @media (max-width: 917px) {
+
+
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 49%; /* Adjust width for medium screens */
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 30%;
+      margin-right: 389px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 20%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 333px;
+    }
+    
+    .buttonContainer {
+      /* margin-top: 206px;
+      margin-bottom: -20px; */
+      margin-top: 58px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+
+  @media (max-width: 852px) {
+
+
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 49%; /* Adjust width for medium screens */
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 32%;
+      margin-right: 389px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 22%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 253px;
+    }
+    
+    .buttonContainer {
+      /* margin-top: 206px;
+      margin-bottom: -20px; */
+      margin-top: 58px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+  
+
+  @media (max-width: 794px) {
+
+
+    .modalOverlay {
+      position: fixed;
+      top: 0px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 49%; /* Adjust width for medium screens */
+      /* height: auto; */
+      height: 600px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      padding: 10px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 36%;
+      margin-right: 389px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 24%;
+      margin-right: 389px;
+    }
+  
+    .expirationContainer p {
+      margin-right: 265px;
+    }
+    
+    .buttonContainer {
+      /* margin-top: 206px;
+      margin-bottom: -20px; */
+      margin-top: 58px;
+    }
+
+    .createButtonModal {
+      margin-left: auto;
+      margin-right: 10px;
+      width: 30%;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+    }
+  }
+  
+
+  
+  @media (max-width: 768px) {
+
+    .modalOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+
+
+    .modalContent {
+      width: 64%;
+      padding: 15px;
+      margin-left: 0px;
+      z-index: 1200;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+    }
+  
+    .inputFieldModal,
+    .inputFieldModal1 {
+      font-size: 14px;
+    }
+  
+    .toggleBtn {
+      width: 45px;
+      height: 25px;
+      left: 91%;
+    }
+  
+    .toggleBtn .thumb {
+      height: 18px;
+      width: 18px;
+    }
+  
+    
+  
+    .buttonContainer {
+      padding: 10px;
+      margin-left: -15px;
+      margin-right: -15px;
+      /* margin-bottom: 32px; */
+      margin-top: 39px;
+    }
+
+    .clearButton {
+      color: #3B3C51;
+      width: 70px;
+      cursor: pointer;
+    }
+
+    .createButtonModal {
+      width: 35%;
+    }
+  }
+  
+  @media (max-width: 600px) {
+
+    .modalOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+
+    .modalContent {
+      width: 75%;
+      padding: 12px;
+      margin-left: 5px;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+    }
+
+    .expirationContainer p {
+      margin-right: 414px;
+    }
+  
+    .toggleBtn {
+      left: 92%;
+      width: 40px;
+      height: 22px;
+    }
+  
+    .toggleBtn .thumb {
+      width: 16px;
+      height: 16px;
+    }
+  
+    .createButtonModal {
+      width: 28%;
+      font-size: 14px;
+    }
+  
+    .buttonContainer {
+      padding: 8px;
+      height: auto;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .modalOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+    }
+    .modalContent {
+      width: 72%;
+      margin-left: 3px;
+      height: auto;
+    }
+  
+    .modalHeader {
+      font-size: 16px;
+      margin-left: -13px;
+      margin-right: -12px;
+    }
+  
+    .modalHeader p {
+      margin-right: auto;
+    }
+  
+    .inputFieldModal,
+    .inputFieldModal1 {
+      font-size: 13px;
+    }
+
+    .remarksLabel{
+      font-size: 16px;
+      width: 85px;
+      margin-right: 389px;
+    }
+
+    .urlLabel
+     {
+      font-size: 16px;
+      width: 130px;
+      margin-right: 389px;
+    }
+  
+
+    .expirationContainer p {
+      margin-right: 414px;
+      width: 112px;
+    }
+
+    .toggleBtn {
+      left: 90%;
+      width: 38px;
+      height: 20px;
+    }
+  
+    .toggleBtn .thumb {
+      width: 14px;
+      height: 14px;
+    }
+  
+    .createButtonModal {
+      width: 45%;
+    }
+  }
+  
+
+
+
+
+
+
+
+
+  .mainContent {
+    width: 100%;
+    padding: 20px;
+    background-color: #f8f9fa;
+    overflow-y: hidden; 
+    margin-left: -28px;
+    min-height: 100vh; 
+  }
+  
+  .table {
+    width: 97%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin-left: 15px;
+    margin-top: 20px;
+  }
+  
+  .table th {
+    padding: 30px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+
+  .table td {
+    padding: 10px 13px;
+    text-align: left;
+    border-bottom: 1px solid #F8F8F8;
+    border-right: 1px solid #F8F8F8;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 19.12px;
+  }
+
+  .table th {
+    background-color: #F3F7FD;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 21.86px;
+    color: #3B3C51;
+  }
+  
+  .table th img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+  
+  .sortIcon,
+  .sortIcon1 {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+  
+  .editIcon{
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+ 
+
+  .shortLinkCell{
+    display: flex;
+    align-items: center;
+  }
+
+
+  .statusCell {
+    color: #1EB036;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19.12px;
+  }
+  
+  .statusCell.inactive {
+    color: #B0901E;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19.12px;
+  }
+  
+
+
+
+   .pagination {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: 40px;
+    left: 219px;
+    right: 0;
+    background-color: #f8f9fa;
+    padding: 10px 0;
+}
+
+.pagination button {
+    background-color: #ffffff;
+    color: #212B36;
+    border: none;
+    padding: 8px 12px;
+    margin: 0 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 0.66px solid #DFE3E8;
+}
+
+.prevButton {
+    background-color: #FFFFFF;
+}
+
+.pagination button:hover {
+    border: 0.66px solid #4200FF;
+}
+
+.pagination button:disabled {
+    background-color: #919EAB;
+}
+
+.pagination .active {
+    border: 0.66px solid #4200FF;
+}
+
+
+
+
+@media screen and (max-width: 820px) {
+  
+  
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-top: 50px;
+  }
+
+  .table thead,
+  .table tbody,
+  .table th,
+  .table td,
+  .table tr {
+    display: block;
+  }
+
+  .table tr {
+    display: flex;
+    justify-content: space-between;
+    min-width: 750px; 
+  }
+
+  .table th,
+  .table td {
+    flex: 1;
+    text-align: left;
+    padding: 8px;
+    box-sizing: border-box;
+    width: 100%; 
+  }
+
+  .table thead tr,
+  .table tbody tr {
+    display: flex;
+    align-items: flex-start; 
+  }
+
+  .table td:nth-child(1), 
+  .table td:nth-child(2) { 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 114px; 
+  }
+
+
+
+  .table td:nth-child(3) { 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+    /* margin-top: -38px; */
+  }
+
+.table td:nth-child(4) { 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 106px;
+}
+.shortLinkCell img {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  left: 302px;
+  margin-left: 5px;
+  position: absolute;
+  color: black;
+  margin-top: 1px;
+  margin-left: -3px;
+}
+
+
+  .pagination {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+
+
+@media screen and (max-width: 768px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-top: 50px;
+  }
+
+  .table thead,
+  .table tbody,
+  .table th,
+  .table td,
+  .table tr {
+    display: block;
+  }
+
+  .table tr {
+    display: flex;
+    justify-content: space-between;
+    min-width: 750px; /* Ensures the table doesn't shrink too much */
+  }
+
+  .table th,
+  .table td {
+    flex: 1;
+    text-align: left;
+    padding: 8px;
+    box-sizing: border-box;
+    width: 100%; /* Ensure consistent width for th and td */
+    position: relative; /* Ensures child elements with absolute positioning stay inside */
+  }
+
+  /* Align thead and tbody content */
+  .table thead tr,
+  .table tbody tr {
+    display: flex;
+    align-items: flex-start; /* Align items to the top */
+  }
+
+  /* Truncate text for specific columns */
+  .table td:nth-child(1), /* Short Link */
+  .table td:nth-child(2) { /* Original Link */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 114px; /* Adjust as needed */
+    position: relative; /* Important for absolute positioning of child elements */
+  }
+
+  /* Show only date for Time column */
+  .table td:nth-child(3) { /* Time */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+
+  /* Truncate text for Remarks column */
+  .table td:nth-child(4) { /* Remarks */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 106px;
+  }
+
+  /* Stick the image inside the first column */
+  .table td:nth-child(1) {
+    position: relative; /* Allows absolute positioning inside */
+  }
+
+  .shortLinkCell img {
+    position: absolute;
+    left: 78px;
+    
+    width: 22px;
+    height: 22px;
+  }
+
+  .pagination {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+
+
+@media screen and (max-width: 480px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-top: 50px;
+  }
+
+  .table thead,
+  .table tbody,
+  .table th,
+  .table td,
+  .table tr {
+    display: block;
+  }
+
+  .table tr {
+    display: flex;
+    justify-content: space-between;
+    min-width: 750px; /* Ensures the table doesn't shrink too much */
+  }
+
+  .table th,
+  .table td {
+    flex: 1;
+    text-align: left;
+    padding: 8px;
+    box-sizing: border-box;
+    width: 100%; /* Ensure consistent width for th and td */
+  }
+
+  /* Align thead and tbody content */
+  .table thead tr,
+  .table tbody tr {
+    display: flex;
+    align-items: flex-start; /* Align items to the top */
+  }
+
+  /* Truncate text for specific columns */
+  .table td:nth-child(1), /* Short Link */
+  .table td:nth-child(2) { /* Original Link */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 114px; /* Adjust as needed */
+  }
+
+  /* Show only date for Time column */
+  .table td:nth-child(3) { /* Time */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 110px;
+  }
+
+  /* Truncate text for Remarks column */
+.table td:nth-child(4) { /* Remarks */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 106px;
+}
+
+  .pagination {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+
+/* delete modal */
+
+.headerOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0; 
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.deleteModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; 
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1300;
+}
+
+.deleteModalContent {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.deleteModalContent img{
+  margin-left: 450px;
+  cursor: pointer
+}
+
+.deleteModalContent p {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 21.86px;
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: center;
+}
+
+.deleteModalButtons{
+  display: flex;
+  justify-content: center;
+}
+.confirmDeleteButton {
+  background-color: #1B48DA;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 10px;
+  width: 25%;
+}
+
+
+
+.cancelDeleteButton{
+  background-color: #ECECEE;
+  color: #000000;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 10px;
+  width: 25%;
+}
+
+
+
+
+/* Media Queries */
+
+
+
+/* For medium screens */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .deleteModalContent {
+    width: 400px;
+  }
+  .deleteModalContent img {
+    margin-left: 370px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    width: 30%;
+  }
+}
+
+/* For small screens */
+@media (min-width: 480px) and (max-width: 767px) {
+  .deleteModalContent {
+    width: 370px;
+  }
+  .deleteModalContent img {
+    margin-left: 356px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    width: 40%;
+  }
+}
+
+/* For extra small screens */
+@media (min-width: 381px) and (max-width: 479px)  {
+  .deleteModalContent {
+    width: 340px;
+    margin-top: 32px;
+  }
+  .deleteModalContent img {
+    margin-left: 321px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    width: 50%;
+  }
+  .deleteModalButtons{
+    /* flex-direction: column; */
+    gap: 5px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    margin: 10px 0;
+  }
+}
+
+@media (min-width: 345px) and (max-width: 380px){
+  .deleteModalContent {
+    width: 288px;
+    margin-top: 32px;
+  }
+  .deleteModalContent img {
+    margin-left: 258px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    width: 50%;
+  }
+  .deleteModalButtons{
+    /* flex-direction: column; */
+    gap: 5px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    margin: 10px 0;
+  }
+}
+
+@media  (max-width: 344px) {
+  .deleteModalContent {
+    width: 273px;
+    margin-top: 32px;
+  }
+  .deleteModalContent img {
+    margin-left: 254px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    width: 50%;
+  }
+  .deleteModalButtons{
+    /* flex-direction: column; */
+    gap: 5px;
+  }
+  .confirmDeleteButton , .cancelDeleteButton {
+    margin: 10px 0;
+  }
+}

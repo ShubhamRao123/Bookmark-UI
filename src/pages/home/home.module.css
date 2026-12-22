@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
+
+* {
+    font-family: 'Manrope', sans-serif;
+}
+
+
+body {
+    font-family: 'Manrope', sans-serif;
+    margin: 0;
+}
+
+
+
+html, body {
+  overflow-x: hidden;  
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.container {
+  /* height: 100vh;  */
+  /* Fill full viewport */
+}
+
+.contentContainer {
+  display: flex;
+  height: 100vh;
+  width: 100vw; 
+  overflow-x: hidden; 
+  box-sizing: border-box; 
+}
+
+.sidebar {
+  width: 250px;
+  height: 100%;
+  overflow: hidden; 
+}
+
+.mainContent {
+  flex: 1;
+  min-width: 0; 
+  /* overflow-y: hidden; */
+  padding: 20px; 
+  box-sizing: border-box;
+}
+
+
+.analyticsBox1 {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 50px auto;
+  max-width: 90%;
+}
+
+.analyticsBox1 h3 {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #181820;
+}
+
+.analyticsBox1 p {
+  color: #1B48DA;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Parent container */
+.analyticsBoxContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 90%;
+  margin: 20px auto;
+  gap: 35px;
+  justify-content: space-between;
+}
+
+/* Boxes */
+.analyticsBox2, .analyticsBox3 {
+  flex: 1;
+  min-width: 280px;
+  max-width: 48%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e4eb;
+  box-sizing: border-box;
+}
+
+.analyticsBox2 h3, .analyticsBox3 h3 {
+  font-size: clamp(12px, 1.8vw, 14px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1b48da;
+  margin-bottom: 42px;
+  margin-top: 0;
+  margin-left: 50px;
+}
+
+/* List items */
+.analyticsBox2 ul{
+  list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-left: 50px;
+    margin-right: 50px;
+    max-height: 350px;
+    overflow: auto;
+    margin-bottom: 380px;
+}
+
+.analyticsBox3 ul {
+  list-style: none;
+    padding: 0;
+    margin: 0;
+    margin-left: 50px;
+    margin-right: 50px;
+    overflow: auto;
+    max-height: 413px;
+    margin-bottom: 435px;
+}
+
+
+/* List elements */
+.analyticsBox2 li, .analyticsBox3 li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(14px, 2vw, 16px);
+  color: #181820;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* SVG bars */
+.analyticsBox2 svg, .analyticsBox3 svg {
+  flex-grow: 1;
+  height: 15px;
+  margin: 0 10px;
+}
+
+.analyticsBox2 rect, .analyticsBox3 rect {
+  width: 100%;
+  height: 100%;
+  fill: #f3f7fd;
+  rx: 2;
+}
+
+.analyticsBox2 line, .analyticsBox3 line {
+  stroke: #1b48da;
+  stroke-width: 15;
+}
+
+/* 🔹 Responsive Fixes */
+@media (max-width: 1024px) {
+  .mainContent {
+  flex: 1;
+  min-width: 0; 
+  overflow-x: hidden;
+  padding: 20px; 
+  box-sizing: border-box;
+}
+  .analyticsBoxContainer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .analyticsBox2, .analyticsBox3 {
+    width: 90%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .analyticsBox2 h3, .analyticsBox3 h3 {
+    margin-left: 20px;
+  }
+
+  .analyticsBox2 ul, .analyticsBox3 ul {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    flex: 1;
+    min-width: 0; 
+    overflow-x: hidden;
+    padding: 20px; 
+    box-sizing: border-box;
+    margin-right: 65px;
+    margin-left: -160px;
+  }
+  .analyticsBox1 {
+    align-items: flex-start;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .analyticsBoxContainer {
+    gap: 20px;
+  }
+
+  .analyticsBox2, .analyticsBox3 {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .mainContent {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-right: 0px;
+    margin-left: -230px;
+
+  }
+  .analyticsBox1 {
+    align-items: flex-start;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .analyticsBoxContainer {
+    gap: 20px;
+  }
+
+  .analyticsBox2, .analyticsBox3 {
+    width: 100%;
+  }
+}
+
